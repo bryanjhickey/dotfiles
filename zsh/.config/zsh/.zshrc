@@ -3,6 +3,9 @@ alias edit-zsh="agy $ZDOTDIR/.zshrc"
 alias claudey='claude --dangerously-skip-permissions'
 alias cl="claude"
 
+# Don't let brew upgrade casks that update themselves (e.g. Bitwarden)
+export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
+
 # Run Homebrew maintenance once per day (output logged to ~/.brew_maintenance.log)
 _brew_stamp="$HOME/.brew_maintenance_last_run"
 if [[ ! -f "$_brew_stamp" ]] || [[ $(date +%Y-%m-%d) != $(cat "$_brew_stamp") ]]; then
