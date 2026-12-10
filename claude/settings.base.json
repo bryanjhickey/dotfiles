@@ -12,7 +12,7 @@
       "Bash(curl:*)",
       "Bash(jq:*)",
       "Bash(source .env*)",
-      "Read(//Users/bryanhickey/.config/sanity/**)"
+      "Read(~/.config/sanity/**)"
     ],
     "defaultMode": "auto",
     "additionalDirectories": [
@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -36,7 +36,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -46,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -56,7 +56,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -66,7 +66,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -76,7 +76,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -86,7 +86,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -96,7 +96,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -106,7 +106,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
@@ -116,7 +116,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/bryanhickey/.config/iterm2/cc-status"
+            "command": "$HOME/.config/iterm2/cc-status"
           }
         ]
       }
