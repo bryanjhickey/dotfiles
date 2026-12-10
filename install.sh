@@ -1,6 +1,10 @@
 #!/bin/zsh
 
-source "${0:A:h}/scripts/progress.sh"
+# Run from the repo root wherever this was called from: ./Brewfile, stow and
+# claude/settings.base.json all resolve against the current directory.
+cd "${0:A:h}" || exit 1
+
+source scripts/progress.sh
 PROGRESS_TOTAL=9
 
 red='\033[0;31m'
@@ -83,7 +87,11 @@ if ! command -v brew &>/dev/null; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 brew analytics off
-brewfile_install ./Brewfile
+# Every later step needs tools from the Brewfile, so stop here if it fails.
+if ! brewfile_install ./Brewfile; then
+  printf "\n${red}Brewfile install failed — fix it and re-run. Stopping.${reset}\n"
+  exit 1
+fi
 
 progress "Linking dotfiles with Stow"
 mkdir -p "$HOME/.config/zsh"
@@ -107,7 +115,9 @@ progress "Loading personal LaunchAgents"
 # Bootstrap every personal agent we ship (xdg-env, daily-journal, …). Drop a
 # new dotfiles.*.plist into the macos package and it's picked up here — no edit
 # to this list. (N) is zsh's null-glob qualifier, so it's a no-op if none exist.
+# Boot out first so a re-run reloads any plist that has changed.
 for plist in "$HOME"/Library/LaunchAgents/dotfiles.*.plist(N); do
+  launchctl bootout "gui/$(id -u)" "$plist" 2>/dev/null || true
   launchctl bootstrap "gui/$(id -u)" "$plist" 2>/dev/null || true
 done
 
