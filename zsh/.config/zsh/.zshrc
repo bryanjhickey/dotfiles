@@ -6,13 +6,7 @@ alias cl="claude"
 # Don't let brew upgrade casks that update themselves (e.g. Bitwarden)
 export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
 
-# Run Homebrew maintenance once per day (output logged to ~/.brew_maintenance.log)
-_brew_stamp="$HOME/.brew_maintenance_last_run"
-if [[ ! -f "$_brew_stamp" ]] || [[ $(date +%Y-%m-%d) != $(cat "$_brew_stamp") ]]; then
-  echo "🍺 Running Homebrew maintenance in background..."
-  date +%Y-%m-%d > "$_brew_stamp"
-  (brew update && brew upgrade && brew cleanup) &> "$HOME/.brew_maintenance.log" &
-fi
+# Daily Homebrew maintenance runs from the dotfiles.brew-maintenance LaunchAgent.
 
 # history setup
 HISTFILE=$HOME/.zhistory

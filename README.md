@@ -33,7 +33,7 @@ The pieces I'd be lost without:
 - **[direnv](https://direnv.net/)** for per-directory env vars — secrets, project-specific PATH, that sort of thing.
 - **[zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)** + **[zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)** for fish-like ergonomics in zsh.
 
-There's also a small daily-Homebrew-maintenance block in `.zshrc` that runs `brew update && brew upgrade && brew cleanup` in the background, gated by a once-per-day stamp file. Saves the "wait, when did I last update brew" stutter.
+Homebrew maintenance (`brew update && brew upgrade && brew cleanup`) runs daily at 9am from the `dotfiles.brew-maintenance` LaunchAgent, logging to `~/.brew_maintenance.log`. Saves the "wait, when did I last update brew" stutter.
 
 ### 🖥 The terminal itself
 
@@ -163,4 +163,4 @@ brew bundle --file=./Brewfile                                                   
 stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude  # Re-link
 ```
 
-⚠️ **Don't run `./install.sh` while another `brew bundle` is in flight** — the daily `brew upgrade` job in `.zshrc` can collide with it on the same download and you'll get a "process has already locked" error. Wait for the background job to finish (or `pkill -f "brew (bundle|fetch|upgrade)"` if it's stuck) before re-running.
+⚠️ **Don't run `./install.sh` while another `brew bundle` is in flight** — the 9am `brew-maintenance` LaunchAgent can collide with it on the same download and you'll get a "process has already locked" error. Wait for the background job to finish (or `pkill -f "brew (bundle|fetch|upgrade)"` if it's stuck) before re-running.
