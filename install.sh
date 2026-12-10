@@ -1,7 +1,7 @@
 #!/bin/zsh
 
 source "${0:A:h}/scripts/progress.sh"
-PROGRESS_TOTAL=8
+PROGRESS_TOTAL=9
 
 red='\033[0;31m'
 green='\033[0;32m'
@@ -93,7 +93,15 @@ mkdir -p "$HOME/.ssh"
 mkdir -p "$HOME/Library/LaunchAgents"
 mkdir -p "$HOME/Library/Application Support/espanso/config"
 mkdir -p "$HOME/Library/Application Support/espanso/match"
-stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh
+mkdir -p "$HOME/.claude/rules" "$HOME/.claude/skills"
+stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude
+
+# Claude Code rewrites settings.json as you use it, so it isn't stowed. Seed it
+# from the versioned base on a fresh machine only; never overwrite a live one.
+if [ ! -e "$HOME/.claude/settings.json" ]; then
+  cp claude/settings.base.json "$HOME/.claude/settings.json"
+  echo "  Seeded ~/.claude/settings.json from claude/settings.base.json"
+fi
 
 progress "Loading personal LaunchAgents"
 # Bootstrap every personal agent we ship (xdg-env, daily-journal, …). Drop a
@@ -114,6 +122,16 @@ progress "Installing Node.js via asdf"
 asdf plugin add nodejs 2>/dev/null || true
 asdf install nodejs latest
 asdf set -u nodejs latest
+
+progress "Installing Claude Code plugins"
+# Both commands exit 0 when there's nothing to do, so re-running is safe.
+# (`claude plugin enable` exits 1 if already enabled — don't add it here.)
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin marketplace add mattpocock/skills
+for plugin in figma frontend-design neon ralph-loop vercel; do
+  claude plugin install "$plugin@claude-plugins-official"
+done
+claude plugin install mattpocock-skills@mattpocock
 
 progress "Installing fzf-git plugin"
 if [ ! -d "$HOME/.config/fzf/fzf-git.sh" ]; then
