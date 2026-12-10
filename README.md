@@ -58,7 +58,7 @@ I do a lot of reading and note-taking — both for theological study at Ridley a
 
 - **[Espanso](https://espanso.org/)** for text expansion. The dotfiles ship `match/base.yml` (date and time stamps for daily notes — `;date`, `ddate`, `ttime`) and `match/study.yml` (markdown footnote pair, bracketed scripture references, ~20 Bible book abbreviations like `;gen` → `Genesis`, plus a citation skeleton). Anything sensitive (personal email, phone, ABN) lives in a sibling `match/secrets.yml` that's a real local file — not symlinked, not committed, gitignored as belt-and-braces.
 - **`note <text>`**, **`obs <text>`**, **`daily`** — three tiny shell functions in [`zsh/.config/zsh/notes.zsh`](zsh/.config/zsh/notes.zsh). `note` always works (appends a timestamped line to `~/Documents/journal.md`); `obs` targets today's daily note inside `$OBSIDIAN_VAULT`; `daily` opens it in Obsidian via the URL scheme. `note`, the Raycast `journal` command, and the 6am LaunchAgent that drops a date header into `journal.md` all funnel through one script ([`scripts/journal.sh`](scripts/journal.sh)), so the timestamp format and file path live in exactly one place.
-- **Obsidian** is installed via the Brewfile but its package is currently a [scaffold/README](obsidian/README.md). I'll wire up the vault when I've decided where it lives — the README documents what's worth tracking (`community-plugins.json`, `hotkeys.json`, snippets, templates) and what to ignore (`workspace.json` and friends rewrite on every focus change — pure diff noise).
+- **Obsidian** is installed via the Brewfile; its vault config isn't tracked yet. When it is, track `community-plugins.json`, `hotkeys.json`, snippets and templates, and ignore `workspace.json` and friends, which rewrite on every focus change.
 
 ### 🧹 Quiet machine maintenance
 
@@ -89,8 +89,7 @@ dotfiles/
 ├── install.sh           # One-shot bootstrap, safe to re-run
 ├── scripts/             # set-defaults.sh, set-hostname.sh, time-machine-excludes.sh, journal.sh
 ├── zsh/        git/        iterm2/      espanso/
-├── raycast/    macos/      ssh/         obsidian/
-├── claude/
+├── raycast/    macos/      ssh/         claude/
 └── CHANGELOG.md
 ```
 
