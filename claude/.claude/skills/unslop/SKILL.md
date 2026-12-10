@@ -3,7 +3,8 @@ name: unslop
 description: Cut AI tells from any writing. Must always apply.
 ---
 
-<!-- Derived from poteto's unslop skill by Lauren Tan (MIT, see LICENSE). -->
+<!-- Derived from Lauren Tan's unslop skill (MIT, see LICENSE):
+     https://github.com/poteto/noodle -->
 
 # Unslop
 
