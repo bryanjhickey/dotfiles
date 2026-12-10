@@ -99,7 +99,7 @@ A few patterns I lean on:
 
 - **Always pass `--target="$HOME"`** to Stow. Its default target is the parent of the current directory (`~/code/`, here), which silently lands symlinks in the wrong place. The bootstrap script always uses the explicit form.
 - **Secrets stay local.** Anything sensitive — personal email, phone, work hostnames, throwaway test passwords — goes in a sibling file outside the symlinked one and gets gitignored. Espanso loads every `*.yml` in `match/`, so `match/base.yml` (committed) and `match/secrets.yml` (local-only) coexist. Same pattern for SSH (`config` + `config.local`).
-- **LaunchAgents over cron.** macOS doesn't have crontab in any meaningful way; launchd is the right tool. Two personal agents live in [`macos/Library/LaunchAgents/`](macos/Library/LaunchAgents/) — XDG env exporter and daily journal stamper. Adding new ones is a copy-paste of the plist shape.
+- **LaunchAgents over cron.** macOS doesn't have crontab in any meaningful way; launchd is the right tool. Three personal agents live in [`macos/Library/LaunchAgents/`](macos/Library/LaunchAgents/): XDG env exporter, daily journal stamper and daily Homebrew maintenance. Adding new ones is a copy-paste of the plist shape.
 - **Claude Code: version what I wrote, not what it writes.** The `claude` package stows only `~/.claude/rules/global.md` (global instructions, loaded in every session) and my personal skills, including `how` and `why` adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) and `unslop` derived from her [noodle](https://github.com/poteto/noodle) version (MIT; each carries its LICENSE). `settings.json` isn't stowed because Claude rewrites it constantly; `install.sh` seeds it from `claude/settings.base.json` only when it's missing. `~/.claude/CLAUDE.md` stays a local file for machine-only notes. Background in [`docs/research/global-claude-config.md`](docs/research/global-claude-config.md).
 - **Idempotent vs convergent.** Most steps in `install.sh` are idempotent (no-op if already done). The Brewfile install is *convergent* — it'll upgrade casks when upstream has a newer version, so it does real work on re-run, just nothing destructive.
 
@@ -107,12 +107,14 @@ A few patterns I lean on:
 
 Nine steps. Re-runnable.
 
+Run it from anywhere; it changes to the repo root first. It stops if the Brewfile install fails, because every later step needs those tools.
+
 1. **Xcode CLT** — `xcode-select --install`. No-op if installed.
 2. **Homebrew + Brewfile** — installs Homebrew if missing, then runs the wrapped `brewfile_install`: pre-flights `brew bundle check --verbose` to enumerate missing items as a clean checklist, runs the install with real-time per-package output, and prints a timed pass/fail summary at the end.
 3. **Stow** — `stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude`, then seeds `~/.claude/settings.json` from `claude/settings.base.json` if it doesn't exist.
-4. **LaunchAgents** — bootstraps `dotfiles.xdg-env.plist` and `dotfiles.daily-journal.plist` into the user's GUI domain.
+4. **LaunchAgents** — boots out and re-bootstraps every `dotfiles.*.plist` in `~/Library/LaunchAgents`, so a re-run reloads edited agents.
 5. **Node.js** — latest stable via `asdf`.
-6. **Claude Code plugins** — adds the official and `mattpocock/skills` marketplaces and installs the plugins I use. Safe to re-run.
+6. **Claude Code plugins** — adds the marketplaces and installs the plugins declared in `claude/settings.base.json`. Safe to re-run.
 7. **fzf-git** — clones [junegunn/fzf-git.sh](https://github.com/junegunn/fzf-git.sh) into `~/.config/fzf/`.
 8. **bat theme** — downloads Tokyo Night `tmTheme`, rebuilds bat's syntax cache.
 9. **macOS defaults** — opt-in. Read `scripts/set-defaults.sh`, then uncomment the call at the bottom of `install.sh` to enable.

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Exports XDG_* to the GUI session at login so apps launched from Finder/Dock
-     (notably Hyper — see https://github.com/vercel/hyper/issues/137) read the
-     same XDG_CONFIG_HOME the shell does. Mirrors the values in zsh/.zshenv. -->
+     (iTerm2, Espanso, …) read the same XDG_CONFIG_HOME the shell does. Mirrors the values in zsh/.zshenv. -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
