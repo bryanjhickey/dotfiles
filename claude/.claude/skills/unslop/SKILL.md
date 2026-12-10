@@ -3,6 +3,8 @@ name: unslop
 description: Cut AI tells from any writing. Must always apply.
 ---
 
+<!-- Derived from poteto's unslop skill by Lauren Tan (MIT, see LICENSE). -->
+
 # Unslop
 
 Edit text to remove AI patterns and add human voice.
@@ -78,3 +80,5 @@ Removing patterns is half the job. Sterile, voiceless writing is just as obvious
 29. **Active voice.** Prefer it. Catch "is/are/was/were + past participle" and name the actor: "queries are validated" becomes "the compiler validates queries", "the file is parsed by the loader" becomes "the loader parses the file". Passive is fine only when the actor is unknown or genuinely doesn't matter.
 30. **Cut adverbs, or use a stronger verb.** "runs quickly" becomes "is fast" or the number. "significantly improves" becomes the measured delta. An adverb propping up a weak verb means the verb is wrong.
 31. **Prefer the plain word.** "utilize" becomes "use", "leverage" becomes "use", "facilitate" becomes "help", "numerous" becomes "many", "in the event that" becomes "if". The fancier synonym is rarely clearer.
+32. **Say it literally.** No metaphor, aphorism, personified code or figurative verb where a literal phrase exists. "The cache is starving the workers" becomes "the cache holds the lock, so workers wait".
+33. **Write whole sentences.** Keep the articles and verbs. Spell out arrows and abbreviations: "config → prod" becomes "the config is deployed to production".
