@@ -4,6 +4,26 @@ Notable changes to this dotfiles repo, newest first. Format loosely based on
 [Keep a Changelog](https://keepachangelog.com); since there are no semver
 releases, entries are dated.
 
+## 2026-12-10 — Claude Code config, checks and doctor
+
+### Added
+
+- **`claude/` Stow package**: `~/.claude/rules/global.md` (global instructions) and personal skills: `unslop`, plus `how` and `why` adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), each with its MIT `LICENSE`. `settings.json` isn't stowed; `install.sh` seeds it from `claude/settings.base.json` only when missing. Background in [`docs/research/global-claude-config.md`](docs/research/global-claude-config.md).
+- **Claude Code plugins step** in `install.sh`, reading marketplaces and plugins from `claude/settings.base.json`.
+- **[`scripts/check.sh`](scripts/check.sh)** and a GitHub Actions job running it: `zsh -n`, `shellcheck`, JSON and plist validation, and a `stow` dry run. `shellcheck` joins the Brewfile.
+- **[`scripts/doctor.sh`](scripts/doctor.sh)**: reports drift between the repo and the machine.
+- **`dotfiles.brew-maintenance` LaunchAgent**: daily Homebrew update, upgrade and cleanup at 9am.
+
+### Changed
+
+- `install.sh` runs from any directory, stops if the Brewfile install fails, and boots LaunchAgents out before bootstrapping so edited plists reload.
+- Hardcoded `/Users/bryanhickey` paths replaced with `$HOME` or `~/`.
+
+### Removed
+
+- The once-a-day Homebrew block in `.zshrc` (replaced by the LaunchAgent).
+- `git/gitignore` (stowed to a stray `~/gitignore`), `oh-my-zsh/cobalt2.zsh-theme` and the `obsidian/` scaffold.
+
 ## 2026-05-29 — Derive the LaunchAgent bootstrap list
 
 ### Changed
