@@ -134,14 +134,17 @@ asdf install nodejs latest
 asdf set -u nodejs latest
 
 progress "Installing Claude Code plugins"
-# Both commands exit 0 when there's nothing to do, so re-running is safe.
-# (`claude plugin enable` exits 1 if already enabled — don't add it here.)
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin marketplace add mattpocock/skills
-for plugin in figma frontend-design neon ralph-loop vercel; do
-  claude plugin install "$plugin@claude-plugins-official"
+# The lists live in claude/settings.base.json (extraKnownMarketplaces and
+# enabledPlugins) so there's one place to add a plugin. Both commands exit 0
+# when there's nothing to do, so re-running is safe. (`claude plugin enable`
+# exits 1 if already enabled — don't add it here.)
+base=claude/settings.base.json
+for repo in $(jq -r '.extraKnownMarketplaces[].source.repo' "$base"); do
+  claude plugin marketplace add "$repo"
 done
-claude plugin install mattpocock-skills@mattpocock
+for plugin in $(jq -r '.enabledPlugins | to_entries[] | select(.value) | .key' "$base"); do
+  claude plugin install "$plugin"
+done
 
 progress "Installing fzf-git plugin"
 if [ ! -d "$HOME/.config/fzf/fzf-git.sh" ]; then
