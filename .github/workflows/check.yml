@@ -1,0 +1,16 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install tools
+        run: brew install stow shellcheck jq
+      - name: Run checks
+        run: ./scripts/check.sh

@@ -119,6 +119,10 @@ Run it from anywhere; it changes to the repo root first. It stops if the Brewfil
 8. **bat theme** — downloads Tokyo Night `tmTheme`, rebuilds bat's syntax cache.
 9. **macOS defaults** — opt-in. Read `scripts/set-defaults.sh`, then uncomment the call at the bottom of `install.sh` to enable.
 
+## ✅ Checks
+
+`./scripts/check.sh` runs static checks without changing anything: `zsh -n` on the zsh files, `shellcheck` on the bash scripts, JSON and plist validation, and a `stow` dry run of every package on the `install.sh` stow line. GitHub Actions runs the same script on every push and pull request.
+
 ## ✨ First-time setup on a fresh Mac
 
 A handful of things macOS won't let an installer do automatically. Each is a one-time click:

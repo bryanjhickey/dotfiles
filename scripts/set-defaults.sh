@@ -5,6 +5,7 @@
 
 COMPUTER_NAME="virus"
 
+# shellcheck source=progress.sh
 source "$(dirname "${BASH_SOURCE[0]}")/progress.sh"
 PROGRESS_TOTAL=13
 
