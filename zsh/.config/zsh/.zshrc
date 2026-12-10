@@ -131,3 +131,11 @@ eval "$(starship init zsh)"
 
 # ---- Quick-capture commands (note, obs, daily) ----
 source "$ZDOTDIR/notes.zsh"
+
+# pnpm
+export PNPM_HOME="/Users/bryanhickey/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
