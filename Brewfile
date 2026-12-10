@@ -65,7 +65,6 @@ cask "affinity"
 cask "bitwarden"
 cask "espanso"
 cask "figma"
-cask "linear"
 cask "obsidian"
 cask "raycast"
 cask "zotero"
@@ -87,4 +86,3 @@ cask "font-meslo-lg-nerd-font"
 
 # Mac App Store
 mas "CleanMyMac", id: 1339170533
-mas "WhatsApp", id: 310633997
