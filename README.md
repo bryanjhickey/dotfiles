@@ -123,6 +123,8 @@ Run it from anywhere; it changes to the repo root first. It stops if the Brewfil
 
 `./scripts/check.sh` runs static checks without changing anything: `zsh -n` on the zsh files, `shellcheck` on the bash scripts, JSON and plist validation, and a `stow` dry run of every package on the `install.sh` stow line. GitHub Actions runs the same script on every push and pull request.
 
+`./scripts/doctor.sh` reports drift on this machine, also without changing anything: missing Brewfile items, stow links that aren't in place, dangling links into the repo, Claude Code plugins from `claude/settings.base.json` that aren't installed, and LaunchAgents that aren't loaded. Each problem comes with the command that fixes it.
+
 ## ✨ First-time setup on a fresh Mac
 
 A handful of things macOS won't let an installer do automatically. Each is a one-time click:
