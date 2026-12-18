@@ -6,6 +6,10 @@ releases, entries are dated.
 
 ## 2026-12-19 — Fix drift found on this Mac
 
+### Removed
+
+- **Adobe Digital Editions** from the Brewfile. It's no longer used, and its installer needs an admin password, which stopped `install.sh`.
+
 ### Fixed
 
 - **SSH `Include ~/.ssh/config.local`** moved to the top. After `Host github.com` it only applied to GitHub, and it has to come before the defaults to override them.
