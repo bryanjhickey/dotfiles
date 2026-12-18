@@ -32,6 +32,14 @@ while IFS= read -r f; do run "$f" jq empty "$f"; done < <(git ls-files '*.json')
 echo "plists"
 while IFS= read -r f; do run "$f" plutil -lint "$f"; done < <(git ls-files '*.plist')
 
+echo "absolute symlinks"
+# Stow aborts every package if one holds an absolute symlink, so keep them out.
+abs=$(git ls-files -s | awk '$1 == "120000" {print $4}' | while IFS= read -r f; do
+  [[ $(readlink "$f") == /* ]] && echo "$f"
+done)
+if [[ -z $abs ]]; then pass "none"
+else fail "stow refuses these; create them in install.sh"; while IFS= read -r f; do printf '      %s\n' "$f"; done <<<"$abs"; fi
+
 echo "stow dry run"
 # Read the package list from install.sh so it can't drift.
 # shellcheck disable=SC2016 # the literal $HOME in the pattern is intended

@@ -13,6 +13,7 @@ releases, entries are dated.
 - **Duplicate pnpm `PATH` block** in `.zshrc`; kept the `$PNPM_HOME/bin` one.
 - **Git editor** and `edit-zsh` used `agy` (Antigravity), which isn't installed; now `code`.
 - **`git-lfs`** added to the Brewfile: the git config requires its filter.
+- **iTerm2 `cc-status` and `it2` links** are made by `install.sh` instead of being committed. They were absolute symlinks into `iTerm.app`, and Stow refuses those, which aborted linking for every package. `check.sh` now fails on any absolute symlink in the repo, and `doctor.sh` checks both links exist.
 - **Repo path**: `note` and the Raycast journal command find the repo from their own symlink instead of assuming `~/code/dotfiles`; `doctor.sh` matches `~/Code` too, so it now sees dangling links there.
 
 ## 2026-12-10 — Claude Code config, checks and doctor

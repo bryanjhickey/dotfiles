@@ -29,6 +29,12 @@ else
   detail <<<"$out"
 fi
 
+echo "iTerm2 utilities"
+for util in cc-status it2; do
+  if [[ -x $HOME/.config/iterm2/$util ]]; then ok ".config/iterm2/$util"
+  else bad ".config/iterm2/$util missing or dangling (re-run ./install.sh)"; fi
+done
+
 echo "Broken links into the repo"
 repo=$(pwd -P)
 # Match case-insensitively: the clone may be at ~/Code or ~/code.

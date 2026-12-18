@@ -104,6 +104,14 @@ mkdir -p "$HOME/Library/Application Support/espanso/match"
 mkdir -p "$HOME/.claude/rules" "$HOME/.claude/skills"
 stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude
 
+# iTerm2's cc-status (called by the Claude Code hooks in settings.base.json)
+# and it2 live inside the app. Stow refuses to stow absolute symlinks, and one
+# in a package aborts every package, so link them here instead.
+mkdir -p "$HOME/.config/iterm2"
+for util in cc-status it2; do
+  ln -sfn "/Applications/iTerm.app/Contents/Resources/utilities/$util" "$HOME/.config/iterm2/$util"
+done
+
 # Claude Code rewrites settings.json as you use it, so it isn't stowed. Seed it
 # from the versioned base on a fresh machine only; never overwrite a live one.
 if [ ! -e "$HOME/.claude/settings.json" ]; then
