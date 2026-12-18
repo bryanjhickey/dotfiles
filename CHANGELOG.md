@@ -4,6 +4,17 @@ Notable changes to this dotfiles repo, newest first. Format loosely based on
 [Keep a Changelog](https://keepachangelog.com); since there are no semver
 releases, entries are dated.
 
+## 2026-12-19 — Fix drift found on this Mac
+
+### Fixed
+
+- **SSH `Include ~/.ssh/config.local`** moved to the top. After `Host github.com` it only applied to GitHub, and it has to come before the defaults to override them.
+- **zsh completion**: `compinit` was never run, so Tab completion for git, brew, gh and fzf's `**` didn't work. Its dump goes to `$XDG_CACHE_HOME/zsh/`.
+- **Duplicate pnpm `PATH` block** in `.zshrc`; kept the `$PNPM_HOME/bin` one.
+- **Git editor** and `edit-zsh` used `agy` (Antigravity), which isn't installed; now `code`.
+- **`git-lfs`** added to the Brewfile: the git config requires its filter.
+- **Repo path**: `note` and the Raycast journal command find the repo from their own symlink instead of assuming `~/code/dotfiles`; `doctor.sh` matches `~/Code` too, so it now sees dangling links there.
+
 ## 2026-12-10 — Claude Code config, checks and doctor
 
 ### Added

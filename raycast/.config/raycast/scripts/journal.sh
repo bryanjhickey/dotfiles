@@ -14,4 +14,7 @@
 # @raycast.description Append a timestamped line to ~/Documents/journal.md
 # @raycast.author Bryan Hickey
 
-exec "$HOME/code/dotfiles/scripts/journal.sh" note "$1"
+# Resolve the Stow symlink back to the repo (four levels up) so the clone
+# can live anywhere.
+repo="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"
+exec "$repo/scripts/journal.sh" note "$1"

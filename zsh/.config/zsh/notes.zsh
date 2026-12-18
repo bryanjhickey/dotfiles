@@ -14,8 +14,12 @@
 # Empty by default so it fails loudly if invoked without a vault.
 : ${OBSIDIAN_VAULT:=""}
 
+# The repo this file lives in, found by resolving the Stow symlink
+# (zsh/.config/zsh/notes.zsh → three levels up), so the clone can live anywhere.
+_dotfiles_dir="${${(%):-%x}:A:h:h:h:h}"
+
 note() {
-  "$HOME/code/dotfiles/scripts/journal.sh" note "$@"
+  "$_dotfiles_dir/scripts/journal.sh" note "$@"
 }
 
 obs() {

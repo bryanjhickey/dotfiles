@@ -31,6 +31,8 @@ fi
 
 echo "Broken links into the repo"
 repo=$(pwd -P)
+# Match case-insensitively: the clone may be at ~/Code or ~/code.
+shopt -s nocasematch
 broken=$(
   for spec in "$HOME:1" "$HOME/.config:3" "$HOME/.claude/rules:1" "$HOME/.claude/skills:1" \
               "$HOME/.ssh:1" "$HOME/Library/LaunchAgents:1"; do
@@ -42,6 +44,7 @@ broken=$(
     [[ $target == *code/dotfiles/* || $target == "$repo"/* ]] && echo "$link -> $target"
   done
 )
+shopt -u nocasematch
 if [[ -z $broken ]]; then ok "none"; else bad "dangling links (remove them)"; detail <<<"$broken"; fi
 
 echo "Claude Code plugins"

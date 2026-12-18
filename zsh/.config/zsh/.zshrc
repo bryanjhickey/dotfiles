@@ -1,5 +1,5 @@
 alias reload-zsh="source $ZDOTDIR/.zshrc"
-alias edit-zsh="agy $ZDOTDIR/.zshrc"
+alias edit-zsh="code $ZDOTDIR/.zshrc"
 alias claudey='claude --dangerously-skip-permissions'
 alias cl="claude"
 
@@ -25,6 +25,10 @@ source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # ---- FZF -----
+
+# Completion system (needed for Tab completion of git, brew, gh, … and fzf's **)
+mkdir -p "$XDG_CACHE_HOME/zsh"
+autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 
 # Set up fzf key bindings and fuzzy completion
 eval "$(fzf --zsh)"
@@ -104,13 +108,6 @@ alias pn="pnpm"
 # Git aliases
 alias ga="git add ."
 alias gcm="git commit -m"
-
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
 
 export PATH="$HOME/.local/bin:$PATH"
 
