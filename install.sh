@@ -5,7 +5,7 @@
 cd "${0:A:h}" || exit 1
 
 source scripts/progress.sh
-PROGRESS_TOTAL=9
+PROGRESS_TOTAL=10
 
 red='\033[0;31m'
 green='\033[0;32m'
@@ -102,12 +102,15 @@ mkdir -p "$HOME/Library/LaunchAgents"
 mkdir -p "$HOME/Library/Application Support/espanso/config"
 mkdir -p "$HOME/Library/Application Support/espanso/match"
 mkdir -p "$HOME/.claude/rules" "$HOME/.claude/skills"
-stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude
+# A real directory, not one Stow folds into a link to the repo: iTerm2 writes
+# its prefs, sockets and an AppSupport link here, and install.sh adds the
+# cc-status and it2 links below. Only the colour presets come from the repo.
+mkdir -p "$HOME/.config/iterm2"
+stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude starship
 
 # iTerm2's cc-status (called by the Claude Code hooks in settings.base.json)
 # and it2 live inside the app. Stow refuses to stow absolute symlinks, and one
 # in a package aborts every package, so link them here instead.
-mkdir -p "$HOME/.config/iterm2"
 for util in cc-status it2; do
   ln -sfn "/Applications/iTerm.app/Contents/Resources/utilities/$util" "$HOME/.config/iterm2/$util"
 done
@@ -137,9 +140,13 @@ launchctl setenv XDG_CACHE_HOME "$HOME/.cache"
 launchctl setenv XDG_STATE_HOME "$HOME/.local/state"
 
 progress "Installing Node.js via asdf"
+# Node 24 is Vercel's default runtime, so local builds match deploys. Bump the
+# major here when Vercel's default changes.
+node_major=24
 asdf plugin add nodejs 2>/dev/null || true
-asdf install nodejs latest
-asdf set -u nodejs latest
+node_version=$(asdf latest nodejs "$node_major")
+asdf install nodejs "$node_version"
+asdf set -u nodejs "$node_version"
 
 progress "Installing Claude Code plugins"
 # The lists live in claude/settings.base.json (extraKnownMarketplaces and
@@ -153,6 +160,20 @@ done
 for plugin in $(jq -r '.enabledPlugins | to_entries[] | select(.value) | .key' "$base"); do
   claude plugin install "$plugin"
 done
+
+progress "Installing Claude Code status line"
+# rz1989s/claude-code-statusline, which settings.base.json's statusLine runs.
+# Its installer deletes and rebuilds ~/.claude/statusline, so it isn't stowed:
+# install it once (run its installer again to update), then link the config.
+# --preserve-statusline leaves settings.json alone; --skip-deps because the
+# Brewfile already has what it needs (bash 4+, jq, coreutils).
+if [ ! -e "$HOME/.claude/statusline/statusline.sh" ]; then
+  installer=$(mktemp)
+  curl -fsSL https://raw.githubusercontent.com/rz1989s/claude-code-statusline/main/install.sh -o "$installer"
+  bash "$installer" --skip-deps --preserve-statusline
+  rm -f "$installer"
+fi
+ln -sfn "$PWD/claude/statusline.toml" "$HOME/.claude/statusline/Config.toml"
 
 progress "Installing fzf-git plugin"
 if [ ! -d "$HOME/.config/fzf/fzf-git.sh" ]; then

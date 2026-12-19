@@ -111,8 +111,8 @@ alias gcm="git commit -m"
 
 export PATH="$HOME/.local/bin:$PATH"
 
-# Antigravity
-export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+# libpq is keg-only; this puts psql, pg_dump and friends on PATH
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # direnv
 eval "$(direnv hook zsh)"

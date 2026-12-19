@@ -1,2 +1,3 @@
 ^/settings\.base\.json$
 ^/\.stow-local-ignore$
+^/statusline\.toml$

@@ -144,5 +144,14 @@
       }
     }
   },
-  "language": "English (Australian)"
+  "language": "English (Australian)",
+  "skipAutoPermissionPrompt": true,
+  "effortLevel": "high",
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline/statusline.sh"
+  },
+  "tui": "fullscreen",
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true
 }

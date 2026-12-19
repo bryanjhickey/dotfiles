@@ -4,6 +4,24 @@ Notable changes to this dotfiles repo, newest first. Format loosely based on
 [Keep a Changelog](https://keepachangelog.com); since there are no semver
 releases, entries are dated.
 
+## 2026-12-19 — Status line, Node 24, iTerm2 links
+
+### Added
+
+- **Brewfile**: `bash` (the status line needs bash 4+), `gitleaks`, `libpq`, `ocrmypdf`, `potrace`, the `adobe-digital-editions` cask (back again; its installer asks for an admin password), and Things 3 from the Mac App Store. `.zshrc` puts keg-only `libpq`'s `psql` on `PATH`.
+- **Claude Code status line**: `install.sh` installs [rz1989s/claude-code-statusline](https://github.com/rz1989s/claude-code-statusline) when it's missing and links its `Config.toml` to the versioned `claude/statusline.toml`. `doctor.sh` checks both.
+- **`starship/` Stow package** for `~/.config/starship.toml`, which was on the machine but untracked. The prompt now shows the Node version in Node projects, and the git status counts lose their brackets, which ended in a stray space.
+- **`settings.base.json`**: `statusLine`, `effortLevel: high`, `tui: fullscreen`, `remoteControlAtStartup`, `agentPushNotifEnabled` and `skipAutoPermissionPrompt`.
+
+### Changed
+
+- **Node.js** defaults to the latest 24.x, Vercel's default runtime, instead of the latest release.
+- **iTerm2 package** links each file instead of the whole folder. `~/.config/iterm2` was a link into the repo, so iTerm2's prefs, sockets and the `cc-status`/`it2` links from `install.sh` all landed in the working tree. `install.sh` now creates the folder before running Stow, and `doctor.sh` flags it if it becomes a link again.
+
+### Removed
+
+- **Antigravity `PATH` entry** from `.zshrc`. The app is gone, so its `bin` folder held only dead links.
+
 ## 2026-12-19 — Fix drift found on this Mac
 
 ### Removed

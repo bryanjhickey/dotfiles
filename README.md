@@ -73,11 +73,12 @@ The bits that just need to *be there*:
 
 Roughly 60 entries. The interesting categories:
 
-- **Dev**: git, gh, pnpm, asdf, Docker, Biome, Stripe CLI, Claude Code, uv, Railway, ngrok
+- **Dev**: git, gh, gitleaks, pnpm, asdf, Docker, libpq (`psql`), Stripe CLI, Claude Code, uv, Railway, ngrok
 - **CLI**: fzf, fd, ripgrep, bat, eza, zoxide, lazygit, jq, tmux, starship
-- **Apps**: VS Code, iTerm2, Figma, Obsidian, Raycast, Espanso, Bitwarden, Calibre
+- **Documents**: pandoc, poppler, ocrmypdf, potrace
+- **Apps**: VS Code, iTerm2, Figma, Obsidian, Raycast, Espanso, Bitwarden, Calibre, Adobe Digital Editions
 - **Comms**: WhatsApp, Zoom
-- **Mac App Store**: CleanMyMac
+- **Mac App Store**: CleanMyMac, Things 3
 
 `brew bundle dump --force` keeps `Brewfile` honest when I install something new and forget to add it.
 
@@ -90,6 +91,7 @@ dotfiles/
 ├── scripts/             # set-defaults.sh, set-hostname.sh, time-machine-excludes.sh, journal.sh
 ├── zsh/        git/        iterm2/      espanso/
 ├── raycast/    macos/      ssh/         claude/
+├── starship/
 └── CHANGELOG.md
 ```
 
@@ -100,30 +102,31 @@ A few patterns I lean on:
 - **Always pass `--target="$HOME"`** to Stow. Its default target is the parent of the current directory (`~/code/`, here), which silently lands symlinks in the wrong place. The bootstrap script always uses the explicit form.
 - **Secrets stay local.** Anything sensitive — personal email, phone, work hostnames, throwaway test passwords — goes in a sibling file outside the symlinked one and gets gitignored. Espanso loads every `*.yml` in `match/`, so `match/base.yml` (committed) and `match/secrets.yml` (local-only) coexist. Same pattern for SSH (`config` + `config.local`).
 - **LaunchAgents over cron.** macOS doesn't have crontab in any meaningful way; launchd is the right tool. Three personal agents live in [`macos/Library/LaunchAgents/`](macos/Library/LaunchAgents/): XDG env exporter, daily journal stamper and daily Homebrew maintenance. Adding new ones is a copy-paste of the plist shape.
-- **Claude Code: version what I wrote, not what it writes.** The `claude` package stows only `~/.claude/rules/global.md` (global instructions, loaded in every session) and my personal skills, including `how` and `why` adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) and `unslop` derived from her [noodle](https://github.com/poteto/noodle) version (MIT; each carries its LICENSE). `settings.json` isn't stowed because Claude rewrites it constantly; `install.sh` seeds it from `claude/settings.base.json` only when it's missing. `~/.claude/CLAUDE.md` stays a local file for machine-only notes. Background in [`docs/research/global-claude-config.md`](docs/research/global-claude-config.md).
+- **Claude Code: version what I wrote, not what it writes.** The `claude` package stows only `~/.claude/rules/global.md` (global instructions, loaded in every session) and my personal skills, including `how` and `why` adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) and `unslop` derived from her [noodle](https://github.com/poteto/noodle) version (MIT; each carries its LICENSE). `settings.json` isn't stowed because Claude rewrites it constantly; `install.sh` seeds it from `claude/settings.base.json` only when it's missing. The status line is [rz1989s/claude-code-statusline](https://github.com/rz1989s/claude-code-statusline): its installer owns `~/.claude/statusline/`, so only my `Config.toml` is versioned, as `claude/statusline.toml`, and `install.sh` links it in. `~/.claude/CLAUDE.md` stays a local file for machine-only notes. Third-party skills installed with the `skills` CLI (`npx skills add`, which links them into `~/.claude/skills` from `~/.agents/skills`) stay machine-local too: reinstall them when a Mac needs them. Background in [`docs/research/global-claude-config.md`](docs/research/global-claude-config.md).
 - **Idempotent vs convergent.** Most steps in `install.sh` are idempotent (no-op if already done). The Brewfile install is *convergent* — it'll upgrade casks when upstream has a newer version, so it does real work on re-run, just nothing destructive.
 
 ## 🛠 What `install.sh` actually does
 
-Nine steps. Re-runnable.
+Ten steps. Re-runnable.
 
 Run it from anywhere; it changes to the repo root first. It stops if the Brewfile install fails, because every later step needs those tools.
 
 1. **Xcode CLT** — `xcode-select --install`. No-op if installed.
 2. **Homebrew + Brewfile** — installs Homebrew if missing, then runs the wrapped `brewfile_install`: pre-flights `brew bundle check --verbose` to enumerate missing items as a clean checklist, runs the install with real-time per-package output, and prints a timed pass/fail summary at the end.
-3. **Stow** — `stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude`, then seeds `~/.claude/settings.json` from `claude/settings.base.json` if it doesn't exist.
+3. **Stow** — `stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude starship`. It creates `~/.config/iterm2` first so Stow links the colour presets one by one instead of linking the whole folder to the repo, which would put iTerm2's prefs and sockets in the working tree. Then it links iTerm2's `cc-status` and `it2` and seeds `~/.claude/settings.json` from `claude/settings.base.json` if it doesn't exist.
 4. **LaunchAgents** — boots out and re-bootstraps every `dotfiles.*.plist` in `~/Library/LaunchAgents`, so a re-run reloads edited agents.
-5. **Node.js** — latest stable via `asdf`.
+5. **Node.js** — latest 24.x via `asdf`, set as the default. 24 is Vercel's default runtime; change `node_major` in `install.sh` when that moves.
 6. **Claude Code plugins** — adds the marketplaces and installs the plugins declared in `claude/settings.base.json`. Safe to re-run.
-7. **fzf-git** — clones [junegunn/fzf-git.sh](https://github.com/junegunn/fzf-git.sh) into `~/.config/fzf/`.
-8. **bat theme** — downloads Tokyo Night `tmTheme`, rebuilds bat's syntax cache.
-9. **macOS defaults** — opt-in. Read `scripts/set-defaults.sh`, then uncomment the call at the bottom of `install.sh` to enable.
+7. **Claude Code status line** — runs the claude-code-statusline installer if it isn't installed, then links `~/.claude/statusline/Config.toml` to `claude/statusline.toml`.
+8. **fzf-git** — clones [junegunn/fzf-git.sh](https://github.com/junegunn/fzf-git.sh) into `~/.config/fzf/`.
+9. **bat theme** — downloads Tokyo Night `tmTheme`, rebuilds bat's syntax cache.
+10. **macOS defaults** — opt-in. Read `scripts/set-defaults.sh`, then uncomment the call at the bottom of `install.sh` to enable.
 
 ## ✅ Checks
 
 `./scripts/check.sh` runs static checks without changing anything: `zsh -n` on the zsh files, `shellcheck` on the bash scripts, JSON and plist validation, and a `stow` dry run of every package on the `install.sh` stow line. GitHub Actions runs the same script on every push and pull request.
 
-`./scripts/doctor.sh` reports drift on this machine, also without changing anything: missing Brewfile items, stow links that aren't in place, dangling links into the repo, Claude Code plugins from `claude/settings.base.json` that aren't installed, and LaunchAgents that aren't loaded. Each problem comes with the command that fixes it.
+`./scripts/doctor.sh` reports drift on this machine, also without changing anything: missing Brewfile items, stow links that aren't in place, dangling links into the repo, Claude Code plugins from `claude/settings.base.json` that aren't installed, a missing or unlinked status line, a `~/.config/iterm2` that has become a link into the repo, and LaunchAgents that aren't loaded. Each problem comes with the command that fixes it.
 
 ## ✨ First-time setup on a fresh Mac
 
@@ -134,20 +137,20 @@ A handful of things macOS won't let an installer do automatically. Each is a one
    - **Color preset.** Settings → Profiles → Colors → Color Presets → *Import…* → pick `~/.config/iterm2/Monokai Pro.itermcolors` (or the Octagon variant). Then Color Presets → Monokai Pro to apply.
    - **Font.** Settings → Profiles → Text → Font → MesloLGS Nerd Font, 13pt. *Use a different font for non-ASCII text* off.
    - **Working directory.** Settings → Profiles → General → Working Directory → *Reuse previous session's directory*.
-   - **Optional plist sync.** Settings → General → Preferences → tick *Load preferences from a custom folder or URL*, point at `~/.config/iterm2/`. iTerm2 will offer to copy current settings into that folder — accept. Then tick *Save changes to folder when iTerm2 quits*. The full plist is now in the repo. Skip this if you'd rather not commit binary settings — the colour presets alone reproduce the theme.
+   - **Optional plist sync.** Settings → General → Preferences → tick *Load preferences from a custom folder or URL*, point at `~/.config/iterm2/`. iTerm2 will offer to copy current settings into that folder — accept. Then tick *Save changes to folder when iTerm2 quits*. The plist then lives in `~/.config/iterm2/`, outside the repo (it holds user paths, and `.gitignore` blocks it as a backstop), so this only keeps iTerm2's prefs in one predictable place.
 
 ## ➕ Adding a new package
 
-To track a new tool's config (`starship` as an example):
+To track a new tool's config (`tmux` as an example):
 
 1. Mirror the destination path under `$HOME`:
    ```bash
-   mkdir -p starship/.config
-   mv ~/.config/starship.toml starship/.config/starship.toml
+   mkdir -p tmux/.config/tmux
+   mv ~/.config/tmux/tmux.conf tmux/.config/tmux/tmux.conf
    ```
 2. Stow it:
    ```bash
-   stow --target="$HOME" starship
+   stow --target="$HOME" tmux
    ```
 3. Add the package name to the `stow` line in [`install.sh`](install.sh) so a fresh bootstrap picks it up.
 4. Add any new dependencies to `Brewfile` and run `brew bundle`.
@@ -168,7 +171,7 @@ Or just the parts you need:
 
 ```bash
 brew bundle --file=./Brewfile                                                            # New deps only
-stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude  # Re-link
+stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude starship  # Re-link
 ```
 
 ⚠️ **Don't run `./install.sh` while another `brew bundle` is in flight** — the 9am `brew-maintenance` LaunchAgent can collide with it on the same download and you'll get a "process has already locked" error. Wait for the background job to finish (or `pkill -f "brew (bundle|fetch|upgrade)"` if it's stuck) before re-running.

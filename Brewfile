@@ -3,6 +3,7 @@ tap "domt4/autoupdate"
 tap "stripe/stripe-cli"
 
 # Shell
+brew "bash" # bash 4+ for the Claude Code status line
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "starship"
@@ -22,6 +23,7 @@ brew "git"
 brew "git-delta"
 brew "git-filter-repo"
 brew "git-lfs"
+brew "gitleaks"
 brew "gh"
 brew "jq"
 brew "lazygit"
@@ -36,6 +38,7 @@ brew "zoxide"
 # Development
 brew "docker"
 brew "docker-compose"
+brew "libpq" # psql and friends, without a Postgres server
 brew "pnpm"
 brew "python@3.11"
 brew "uv"
@@ -43,8 +46,10 @@ brew "railway"
 brew "stripe/stripe-cli/stripe"
 
 # Document tools
+brew "ocrmypdf"
 brew "pandoc"
 brew "poppler"
+brew "potrace"
 
 # Media
 brew "yt-dlp"
@@ -63,6 +68,7 @@ cask "firefox"
 cask "google-chrome"
 
 # Casks - Productivity
+cask "adobe-digital-editions"
 cask "affinity"
 cask "bitwarden"
 cask "espanso"
@@ -87,3 +93,4 @@ cask "font-meslo-lg-nerd-font"
 
 # Mac App Store
 mas "CleanMyMac", id: 1339170533
+mas "Things 3", id: 904280696
