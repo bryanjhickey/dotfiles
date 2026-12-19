@@ -58,6 +58,7 @@ brew "yt-dlp"
 cask "iterm2"
 
 # Casks - Development
+cask "claude"
 cask "claude-code"
 cask "github"
 cask "ngrok"
@@ -73,11 +74,15 @@ cask "affinity"
 cask "bitwarden"
 cask "espanso"
 cask "figma"
+cask "google-drive"
+cask "logos"
 cask "obsidian"
 cask "raycast"
+cask "wispr-flow"
 cask "zotero"
 
 # Casks - Media
+cask "audacity"
 cask "spotify"
 
 # Casks - Communication
@@ -86,6 +91,7 @@ cask "zoom"
 
 # Casks - Utilities
 cask "calibre"
+cask "logi-options+"
 cask "stats"
 
 # Fonts

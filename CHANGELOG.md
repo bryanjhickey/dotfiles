@@ -8,7 +8,7 @@ releases, entries are dated.
 
 ### Added
 
-- **Brewfile**: `bash` (the status line needs bash 4+), `gitleaks`, `libpq`, `ocrmypdf`, `potrace`, the `adobe-digital-editions` cask (back again; its installer asks for an admin password), and Things 3 from the Mac App Store. `.zshrc` puts keg-only `libpq`'s `psql` on `PATH`.
+- **Brewfile**: `bash` (the status line needs bash 4+), `gitleaks`, `libpq`, `ocrmypdf`, `potrace`, the `adobe-digital-editions` cask (back again; its installer asks for an admin password), and Things 3 from the Mac App Store. Later: the `claude` (desktop), `wispr-flow`, `logos`, `audacity`, `google-drive` and `logi-options+` casks, for apps already installed by hand; Homebrew adopted the first four in place. Shift Desktop stays out: the `shift` cask is a different app. `.zshrc` puts keg-only `libpq`'s `psql` on `PATH`.
 - **Claude Code status line**: `install.sh` installs [rz1989s/claude-code-statusline](https://github.com/rz1989s/claude-code-statusline) when it's missing and links its `Config.toml` to the versioned `claude/statusline.toml`. `doctor.sh` checks both.
 - **`starship/` Stow package** for `~/.config/starship.toml`, which was on the machine but untracked. The prompt now shows the Node version in Node projects, and the git status counts lose their brackets, which ended in a stray space.
 - **`settings.base.json`**: `statusLine`, `effortLevel: high`, `tui: fullscreen`, `remoteControlAtStartup`, `agentPushNotifEnabled` and `skipAutoPermissionPrompt`.
