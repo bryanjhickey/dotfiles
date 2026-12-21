@@ -4,6 +4,20 @@ Notable changes to this dotfiles repo, newest first. Format loosely based on
 [Keep a Changelog](https://keepachangelog.com); since there are no semver
 releases, entries are dated.
 
+## 2026-12-22 — pnpm by default
+
+### Added
+
+- **pnpm rule** in `~/.claude/rules/global.md`: Claude uses pnpm for JavaScript and TypeScript work unless a project already uses another package manager.
+
+### Fixed
+
+- **`pnpm` failed** with "No version is set for command pnpm". `corepack enable` under older Node versions had given asdf a `pnpm` shim, which hid Homebrew's pnpm and broke under any Node version without corepack's pnpm. Turned off corepack's pnpm in those versions and rebuilt the shims, so Homebrew's pnpm runs everywhere.
+
+### Removed
+
+- **Railway and Stripe CLIs** and the `stripe/stripe-cli` tap from the Brewfile. Run them with `pnpm dlx @railway/cli` or install them again when needed.
+
 ## 2026-12-19 — Status line, Node 24, iTerm2 links
 
 ### Added

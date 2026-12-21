@@ -1,4 +1,3 @@
-tap "stripe/stripe-cli"
 
 # Shell
 brew "bash" # bash 4+ for the Claude Code status line
@@ -38,8 +37,6 @@ brew "docker-compose"
 brew "libpq" # psql and friends, without a Postgres server
 brew "pnpm"
 brew "uv"
-brew "railway"
-brew "stripe/stripe-cli/stripe"
 
 # Document tools
 brew "ocrmypdf"

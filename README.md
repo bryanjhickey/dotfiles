@@ -73,7 +73,7 @@ The bits that just need to *be there*:
 
 Roughly 60 entries. The interesting categories:
 
-- **Dev**: git, gh, gitleaks, pnpm, asdf, Docker, libpq (`psql`), Stripe CLI, Claude Code, uv, Railway, ngrok
+- **Dev**: git, gh, gitleaks, pnpm, asdf, Docker, libpq (`psql`), Claude Code, uv, ngrok
 - **CLI**: fzf, fd, ripgrep, bat, eza, zoxide, lazygit, jq, tmux, starship
 - **Documents**: pandoc, poppler, ocrmypdf, potrace
 - **Apps**: VS Code, iTerm2, Figma, Obsidian, Raycast, Espanso, Bitwarden, Calibre, Adobe Digital Editions
@@ -115,7 +115,7 @@ Run it from anywhere; it changes to the repo root first. It stops if the Brewfil
 2. **Homebrew + Brewfile** — installs Homebrew if missing, then runs the wrapped `brewfile_install`: pre-flights `brew bundle check --verbose` to enumerate missing items as a clean checklist, runs the install with real-time per-package output, and prints a timed pass/fail summary at the end.
 3. **Stow** — `stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude starship`. It creates `~/.config/iterm2` first so Stow links the colour presets one by one instead of linking the whole folder to the repo, which would put iTerm2's prefs and sockets in the working tree. Then it links iTerm2's `cc-status` and `it2` and seeds `~/.claude/settings.json` from `claude/settings.base.json` if it doesn't exist.
 4. **LaunchAgents** — boots out and re-bootstraps every `dotfiles.*.plist` in `~/Library/LaunchAgents`, so a re-run reloads edited agents.
-5. **Node.js** — latest 24.x via `asdf`, set as the default. 24 is Vercel's default runtime; change `node_major` in `install.sh` when that moves.
+5. **Node.js** — latest 24.x via `asdf`, set as the default. 24 is Vercel's default runtime; change `node_major` in `install.sh` when that moves. pnpm is the package manager, from Homebrew rather than corepack, so it works under every Node version; it switches itself to the version a project pins in `packageManager`. Don't run `corepack enable`: asdf turns corepack's `pnpm` into a shim that hides Homebrew's and fails under any Node version where corepack isn't enabled.
 6. **Claude Code plugins** — adds the marketplaces and installs the plugins declared in `claude/settings.base.json`. Safe to re-run.
 7. **Claude Code status line** — runs the claude-code-statusline installer if it isn't installed, then links `~/.claude/statusline/Config.toml` to `claude/statusline.toml`.
 8. **fzf-git** — clones [junegunn/fzf-git.sh](https://github.com/junegunn/fzf-git.sh) into `~/.config/fzf/`.
