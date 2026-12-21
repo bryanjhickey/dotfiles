@@ -76,8 +76,8 @@ Roughly 60 entries. The interesting categories:
 - **Dev**: git, gh, gitleaks, pnpm, asdf, Docker, libpq (`psql`), Claude Code, uv, ngrok
 - **CLI**: fzf, fd, ripgrep, bat, eza, zoxide, lazygit, jq, tmux, starship
 - **Documents**: pandoc, poppler, ocrmypdf, potrace
-- **Apps**: VS Code, iTerm2, Figma, Obsidian, Raycast, Espanso, Bitwarden, Calibre, Adobe Digital Editions
-- **Comms**: WhatsApp, Zoom
+- **Apps**: VS Code, iTerm2, Figma, Obsidian, Raycast, Espanso, Bitwarden, Calibre, Adobe Digital Editions, ClickUp, ProPresenter
+- **Comms**: Slack, WhatsApp, Zoom
 - **Mac App Store**: CleanMyMac, Things 3
 
 `brew bundle dump --force` keeps `Brewfile` honest when I install something new and forget to add it.

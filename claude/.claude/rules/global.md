@@ -4,6 +4,7 @@
 
 - Create new GitHub repos under the `bjh-dev` organisation, not the personal `bryanjhickey` account, unless told otherwise (e.g. `gh repo create bjh-dev/<name> --private`).
 - Default new repos to private.
+- Use SSH for git remotes (`git@github.com:…`), including new clones. Don't run `gh auth setup-git` or switch remotes to HTTPS; if SSH fails, tell me rather than working around it. The `gh` CLI is still fine for PRs, issues and the API.
 
 ## JavaScript and TypeScript
 
