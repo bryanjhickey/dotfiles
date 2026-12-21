@@ -1,5 +1,3 @@
-tap "buo/cask-upgrade"
-tap "domt4/autoupdate"
 tap "stripe/stripe-cli"
 
 # Shell
@@ -28,7 +26,6 @@ brew "gh"
 brew "jq"
 brew "lazygit"
 brew "mas"
-brew "pinentry-mac"
 brew "ripgrep"
 brew "shellcheck"
 brew "thefuck"
@@ -40,7 +37,6 @@ brew "docker"
 brew "docker-compose"
 brew "libpq" # psql and friends, without a Postgres server
 brew "pnpm"
-brew "python@3.11"
 brew "uv"
 brew "railway"
 brew "stripe/stripe-cli/stripe"

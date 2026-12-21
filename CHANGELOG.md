@@ -15,12 +15,17 @@ releases, entries are dated.
 
 ### Changed
 
+- **`EDITOR` and `VISUAL`** set to `code --wait` in `.zshenv`; tools that ask for an editor fell back to vim. git's `core.editor` is gone, so git follows them and there's one place to change it.
+- **zsh history** moved from `~/.zhistory` to `$XDG_STATE_HOME/zsh/history`, in line with the rest of the XDG layout. Move an existing `~/.zhistory` there by hand.
 - **Node.js** defaults to the latest 24.x, Vercel's default runtime, instead of the latest release.
 - **iTerm2 package** links each file instead of the whole folder. `~/.config/iterm2` was a link into the repo, so iTerm2's prefs, sockets and the `cc-status`/`it2` links from `install.sh` all landed in the working tree. `install.sh` now creates the folder before running Stow, and `doctor.sh` flags it if it becomes a link again.
 
 ### Removed
 
 - **Antigravity `PATH` entry** from `.zshrc`. The app is gone, so its `bin` folder held only dead links.
+- **`domt4/autoupdate` and `buo/cask-upgrade` taps.** `brew cu` was never used. `brew autoupdate` was still upgrading and cleaning up every 12 hours on one Mac, on top of the daily `dotfiles.brew-maintenance` agent, so it was deleted there before untapping.
+- **`stats.mjs`**, a `zx` script from the first commit that listed a repo's most-changed files. Nothing used it and `zx` wasn't installed. `git log --name-only --format= | sort | uniq -c | sort -rn | head` does the same.
+- **`python@3.11` and `pinentry-mac`** from the Brewfile. Nothing depended on them: uv manages Python versions, and there's no GPG signing to need a pinentry.
 
 ## 2026-12-19 — Fix drift found on this Mac
 

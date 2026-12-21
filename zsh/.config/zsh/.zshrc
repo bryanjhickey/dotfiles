@@ -8,8 +8,9 @@ export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
 
 # Daily Homebrew maintenance runs from the dotfiles.brew-maintenance LaunchAgent.
 
-# history setup
-HISTFILE=$HOME/.zhistory
+# history setup (XDG state dir, alongside the other XDG paths)
+mkdir -p "$XDG_STATE_HOME/zsh"
+HISTFILE="$XDG_STATE_HOME/zsh/history"
 SAVEHIST=50000
 HISTSIZE=50000
 setopt share_history
