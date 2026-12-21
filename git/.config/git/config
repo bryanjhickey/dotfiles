@@ -15,7 +15,6 @@
 	status = auto
 	branch = auto
 [core]
-	editor = code --wait
 	pager = delta
 [interactive]
 	diffFilter = delta --color-only

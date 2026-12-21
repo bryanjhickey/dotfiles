@@ -1,0 +1,26 @@
+add_newline = false
+
+[gcloud]
+disabled = true
+
+[directory]
+truncation_length = 2
+truncate_to_repo = true
+
+[git_branch]
+format = '[$symbol$branch(:$remote_branch)]($style) '
+
+[git_status]
+# No brackets: each symbol ends in a space, which separates the last one from
+# the prompt character.
+format = '([$all_status$ahead_behind]($style))'
+conflicted = '=${count} '
+ahead = '⇡${count} '
+behind = '⇣${count} '
+diverged = '⇕⇡${ahead_count}⇣${behind_count} '
+untracked = '?${count} '
+stashed = '\$${count} '
+modified = '!${count} '
+staged = '+${count} '
+renamed = '»${count} '
+deleted = '✘${count} '

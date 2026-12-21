@@ -30,6 +30,11 @@ else
 fi
 
 echo "iTerm2 utilities"
+# A link here means Stow folded the folder into the repo, so iTerm2's prefs,
+# sockets and these links land in the working tree.
+if [[ -L $HOME/.config/iterm2 ]]; then
+  bad ".config/iterm2 is a link into the repo (rm it, mkdir it, re-run ./install.sh)"
+fi
 for util in cc-status it2; do
   if [[ -x $HOME/.config/iterm2/$util ]]; then ok ".config/iterm2/$util"
   else bad ".config/iterm2/$util missing or dangling (re-run ./install.sh)"; fi
@@ -62,6 +67,15 @@ else
   missing=$(comm -23 <(echo "$want") <(echo "$have"))
   if [[ -z $missing ]]; then ok "all $(wc -l <<<"$want" | tr -d ' ') plugins installed and enabled"
   else bad "missing or disabled (claude plugin install / enable)"; detail <<<"$missing"; fi
+fi
+
+echo "Claude Code status line"
+if [[ ! -e $HOME/.claude/statusline/statusline.sh ]]; then
+  bad "not installed (re-run ./install.sh)"
+elif [[ $(readlink "$HOME/.claude/statusline/Config.toml") != "$(pwd -P)/claude/statusline.toml" ]]; then
+  bad "Config.toml isn't linked to claude/statusline.toml (re-run ./install.sh)"
+else
+  ok "installed, config linked"
 fi
 
 echo "LaunchAgents"
