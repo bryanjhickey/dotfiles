@@ -8,6 +8,7 @@ releases, entries are dated.
 
 ### Added
 
+- **`doctor.sh` checks**: casks whose app is missing from `/Applications` (`brew bundle check` passes for these), `pnpm` not being Homebrew's, an `$EDITOR` command that isn't on `PATH`, and stray `~/.gitconfig`, `~/.zsh_history` or `~/.zhistory` files.
 - **pnpm rule** in `~/.claude/rules/global.md`: Claude uses pnpm for JavaScript and TypeScript work unless a project already uses another package manager.
 
 ### Fixed

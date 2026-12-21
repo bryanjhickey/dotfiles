@@ -16,6 +16,22 @@ else
   bad "Brewfile has missing items (brew bundle install)"
   grep -E 'needs to be installed' <<<"$out" | detail
 fi
+# brew bundle check trusts Homebrew's records, so a cask whose app was deleted
+# by hand still passes. Look for each cask's app (casks that install a pkg or
+# a binary have no app entry and are skipped).
+missing_apps=$(
+  brew info --cask --json=v2 --installed 2>/dev/null \
+    | jq -r '.casks[] | .token as $t | .artifacts[] | .app? // empty
+             | "\($t)\t\(.[1].target? // .[0])"' \
+    | while IFS=$'\t' read -r token app; do
+        [[ -e /Applications/$app || -e $HOME/Applications/$app ]] || echo "$token ($app)"
+      done
+)
+if [[ -z $missing_apps ]]; then ok "every cask's app is in /Applications"
+else
+  bad "casks installed but their app is missing (brew reinstall --cask <name>, or uninstall --force)"
+  detail <<<"$missing_apps"
+fi
 
 echo "Stow links"
 # shellcheck disable=SC2016 # the literal $HOME in the pattern is intended
@@ -77,6 +93,27 @@ elif [[ $(readlink "$HOME/.claude/statusline/Config.toml") != "$(pwd -P)/claude/
 else
   ok "installed, config linked"
 fi
+
+echo "Shell environment"
+# pnpm comes from Homebrew. `corepack enable` under an asdf Node gives asdf a
+# pnpm shim that sits ahead of Homebrew on PATH and fails under any Node
+# version without corepack's pnpm.
+pnpm_path=$(command -v pnpm || true)
+if [[ $pnpm_path == "$(brew --prefix)/bin/pnpm" ]]; then ok "pnpm is Homebrew's"
+else bad "pnpm resolves to ${pnpm_path:-nothing}, not Homebrew's (corepack disable pnpm under each asdf Node, then asdf reshim nodejs)"; fi
+# git has no core.editor, so it follows $VISUAL/$EDITOR from .zshenv.
+editor_cmd=${EDITOR:-}; editor_cmd=${editor_cmd%% *}
+if [[ -z $editor_cmd ]]; then bad "EDITOR isn't set (see zsh/.zshenv; open a new shell)"
+elif command -v "$editor_cmd" >/dev/null; then ok "EDITOR ($EDITOR) is on PATH"
+else bad "EDITOR command $editor_cmd isn't on PATH"; fi
+# Untracked files that shadow or split what the repo manages: ~/.gitconfig is
+# read alongside git/.config/git/config, and history belongs in
+# $XDG_STATE_HOME/zsh/history.
+strays=()
+for f in .gitconfig .zsh_history .zhistory; do [[ -e $HOME/$f ]] && strays+=("$HOME/$f"); done
+if [[ ${#strays[@]} -eq 0 ]]; then ok "no stray ~/.gitconfig or history files"
+else bad "stray files (move what you need into the repo or \$XDG_STATE_HOME/zsh/history, then delete)"
+  printf '%s\n' "${strays[@]}" | detail; fi
 
 echo "LaunchAgents"
 for plist in macos/Library/LaunchAgents/dotfiles.*.plist; do

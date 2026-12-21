@@ -126,7 +126,7 @@ Run it from anywhere; it changes to the repo root first. It stops if the Brewfil
 
 `./scripts/check.sh` runs static checks without changing anything: `zsh -n` on the zsh files, `shellcheck` on the bash scripts, JSON and plist validation, and a `stow` dry run of every package on the `install.sh` stow line. GitHub Actions runs the same script on every push and pull request.
 
-`./scripts/doctor.sh` reports drift on this machine, also without changing anything: missing Brewfile items, stow links that aren't in place, dangling links into the repo, Claude Code plugins from `claude/settings.base.json` that aren't installed, a missing or unlinked status line, a `~/.config/iterm2` that has become a link into the repo, and LaunchAgents that aren't loaded. Each problem comes with the command that fixes it.
+`./scripts/doctor.sh` reports drift on this machine, also without changing anything: missing Brewfile items, casks whose app has been deleted from `/Applications`, stow links that aren't in place, dangling links into the repo, Claude Code plugins from `claude/settings.base.json` that aren't installed, a missing or unlinked status line, a `~/.config/iterm2` that has become a link into the repo, `pnpm` resolving somewhere other than Homebrew, an `$EDITOR` that isn't on `PATH`, a stray `~/.gitconfig`, `~/.zsh_history` or `~/.zhistory`, and LaunchAgents that aren't loaded. Each problem comes with the command that fixes it.
 
 ## ✨ First-time setup on a fresh Mac
 
