@@ -14,7 +14,7 @@ run() { # run <label> <command…>: print pass/fail, show output on failure
 }
 
 echo "zsh syntax"
-for f in install.sh zsh/.zshenv zsh/.config/zsh/.zshrc zsh/.config/zsh/*.zsh scripts/progress.sh; do
+for f in install.sh zsh/.zshenv zsh/.config/zsh/.zshrc zsh/.config/zsh/*.zsh scripts/progress.sh scripts/profile.sh; do
   run "$f" zsh -n "$f"
 done
 
@@ -25,6 +25,18 @@ done < <(git ls-files | while IFS= read -r f; do
   [[ -f $f && ! -L $f ]] && grep -qE '^#!.*\b(ba)?sh$' <<<"$(head -1 "$f")" && echo "$f"
 done)
 run "scripts/progress.sh (as bash)" shellcheck -s bash scripts/progress.sh
+
+echo "Brewfiles"
+# Each profile in scripts/profile.sh needs a Brewfile.<profile>, and every
+# Brewfile must parse.
+read -r -a profiles <<<"$(sed -nE 's/^profiles=\((.*)\)$/\1/p' scripts/profile.sh)"
+[[ ${#profiles[@]} -gt 0 ]] || fail "couldn't read profiles=(…) from scripts/profile.sh"
+for p in "${profiles[@]}"; do
+  [[ -f Brewfile.$p ]] || fail "profile $p has no Brewfile.$p"
+done
+for f in Brewfile Brewfile.*; do
+  run "$f" brew bundle list --all --file="$f"
+done
 
 echo "JSON"
 while IFS= read -r f; do run "$f" jq empty "$f"; done < <(git ls-files '*.json')

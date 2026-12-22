@@ -16,16 +16,30 @@ A timestamped line appended to the **Journal** — `YYYY-MM-DD HH:MM — text`. 
 _Avoid_: entry, jot.
 
 **Stamp**:
-The day header appended to the **Journal** each morning — `## Friday 29 May 2026`. Gives the day a clean section to write under. Created by the 6am LaunchAgent.
+A day header appended to the **Journal** — `## Friday 29 May 2026`. Gives the day a clean section to write under. Run by hand with `scripts/journal.sh stamp`; the 6am LaunchAgent that used to add one each morning was removed.
 _Avoid_: header, heading, divider.
 
 **journal module**:
-`scripts/journal.sh` — the one implementation of journal capture, exposing `note` and `stamp` subcommands. Every caller (the zsh `note` function, the Raycast `journal` command, the daily-journal LaunchAgent) is a thin **adapter** over it.
+`scripts/journal.sh` — the one implementation of journal capture, exposing `note` and `stamp` subcommands. Every caller (the zsh `note` function, the Raycast `journal` command) is a thin **adapter** over it.
 _Avoid_: journal script (when you mean the module specifically), helper.
 
 **Obsidian daily note**:
 A *separate* capture target inside an Obsidian vault (`$OBSIDIAN_VAULT`), reached by the `obs` and `daily` functions. NOT the **Journal** — different file, different tool, deliberately decoupled so the **Journal** works with no vault configured.
 _Avoid_: daily note (unqualified — ambiguous with the Journal's daily Stamp).
+
+### Profiles
+
+**Profile**:
+What this Mac is for: `personal` or `coah` (City on a Hill). Chosen once, on the first run of `install.sh`, and saved outside the repo in `~/.config/dotfiles/profile.env` as `DOTFILES_PROFILE`. One per Mac; there are no separate per-profile macOS logins.
+_Avoid_: machine type, role, environment.
+
+**Base**:
+What every Mac gets whatever its **Profile**: `Brewfile`, every Stow package, the LaunchAgents.
+_Avoid_: core, common.
+
+**Layer**:
+A **Profile**'s additions on top of **Base**: `Brewfile.<profile>` and `zsh/.config/zsh/profile-<profile>.zsh`.
+_Avoid_: overlay, extra Brewfile.
 
 ## Flagged ambiguities
 
@@ -34,7 +48,7 @@ _Avoid_: daily note (unqualified — ambiguous with the Journal's daily Stamp).
 
 ## Example
 
-> **Dev:** Should the 6am agent call `note`?
+> **Dev:** Should `stamp` call `note`?
 > **Bryan:** No — it adds a **Stamp**, not a **Note**. Both go through the **journal module** (`journal.sh stamp` vs `journal.sh note`), so the format stays consistent, but they're different subcommands.
 > **Dev:** And `obs` writes there too?
 > **Bryan:** No, `obs` hits the **Obsidian daily note** — a separate target. The **Journal** is plain text and works even with no vault set.

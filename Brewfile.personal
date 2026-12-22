@@ -1,0 +1,12 @@
+# Personal profile: installed after Brewfile on personal Macs.
+
+# Casks - Productivity
+cask "obsidian"
+cask "zotero"
+
+# Casks - Reading
+cask "adobe-digital-editions"
+cask "calibre"
+
+# Mac App Store
+mas "Things 3", id: 904280696

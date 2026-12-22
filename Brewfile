@@ -1,3 +1,5 @@
+# Base: installed on every Mac. install.sh then installs the layer for this
+# Mac's profile: Brewfile.personal or Brewfile.coah.
 
 # Shell
 brew "bash" # bash 4+ for the Claude Code status line
@@ -62,31 +64,22 @@ cask "firefox"
 cask "google-chrome"
 
 # Casks - Productivity
-cask "adobe-digital-editions"
 cask "affinity"
-cask "bitwarden"
-cask "clickup"
 cask "espanso"
 cask "figma"
 cask "google-drive"
 cask "logos"
-cask "obsidian"
-cask "propresenter"
 cask "raycast"
 cask "wispr-flow"
-cask "zotero"
 
 # Casks - Media
-cask "audacity"
 cask "spotify"
 
 # Casks - Communication
-cask "slack"
 cask "whatsapp"
 cask "zoom"
 
 # Casks - Utilities
-cask "calibre"
 cask "logi-options+"
 cask "stats"
 
@@ -95,4 +88,3 @@ cask "font-meslo-lg-nerd-font"
 
 # Mac App Store
 mas "CleanMyMac", id: 1339170533
-mas "Things 3", id: 904280696

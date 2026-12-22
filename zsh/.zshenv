@@ -12,3 +12,12 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 # caller block until the file is closed.
 export EDITOR="code --wait"
 export VISUAL="$EDITOR"
+
+# This Mac's profile (personal or coah), saved by install.sh outside the repo,
+# then that profile's settings. Here rather than in .zshrc so non-interactive
+# shells, such as the ones AI tools run, see them too.
+[[ -r $XDG_CONFIG_HOME/dotfiles/profile.env ]] && source "$XDG_CONFIG_HOME/dotfiles/profile.env"
+if [[ -n ${DOTFILES_PROFILE:-} ]]; then
+  export DOTFILES_PROFILE
+  [[ -r $ZDOTDIR/profile-$DOTFILES_PROFILE.zsh ]] && source "$ZDOTDIR/profile-$DOTFILES_PROFILE.zsh"
+fi
