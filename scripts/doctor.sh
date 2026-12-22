@@ -9,13 +9,29 @@ ok() { printf '  \033[32m✓\033[0m %s\n' "$1"; }
 bad() { printf '  \033[31m✗\033[0m %s\n' "$1"; problems=$((problems + 1)); }
 detail() { sed 's/^/      /'; }
 
-echo "Homebrew"
-if out=$(brew bundle check --file=Brewfile --verbose 2>&1); then
-  ok "Brewfile satisfied"
+echo "Profile"
+# Saved by install.sh (scripts/profile.sh); picks the Brewfile layer.
+profile_file=${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/profile.env
+profile=$(sed -n 's/^DOTFILES_PROFILE=//p' "$profile_file" 2>/dev/null)
+brewfiles=(Brewfile)
+if [[ -z $profile ]]; then
+  bad "no profile saved in ${profile_file/#$HOME/\~} (re-run ./install.sh)"
+elif [[ ! -f Brewfile.$profile ]]; then
+  bad "profile '$profile' has no Brewfile.$profile (edit ${profile_file/#$HOME/\~})"
 else
-  bad "Brewfile has missing items (brew bundle install)"
-  grep -E 'needs to be installed' <<<"$out" | detail
+  ok "$profile"
+  brewfiles+=("Brewfile.$profile")
 fi
+
+echo "Homebrew"
+for brewfile in "${brewfiles[@]}"; do
+  if out=$(brew bundle check --file="$brewfile" --verbose 2>&1); then
+    ok "$brewfile satisfied"
+  else
+    bad "$brewfile has missing items (brew bundle install --file=$brewfile)"
+    grep -E 'needs to be installed' <<<"$out" | detail
+  fi
+done
 # brew bundle check trusts Homebrew's records, so a cask whose app was deleted
 # by hand still passes. Look for each cask's app (casks that install a pkg or
 # a binary have no app entry and are skipped).

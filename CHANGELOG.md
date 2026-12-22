@@ -4,6 +4,24 @@ Notable changes to this dotfiles repo, newest first. Format loosely based on
 [Keep a Changelog](https://keepachangelog.com); since there are no semver
 releases, entries are dated.
 
+## 2026-12-22 — Profiles: personal and City on a Hill
+
+### Added
+
+- **Profiles.** On its first run `install.sh` asks whether this Mac is `personal` or `coah` (City on a Hill) and saves the answer in `~/.config/dotfiles/profile.env`, outside the repo ([`scripts/profile.sh`](scripts/profile.sh)). `DOTFILES_PROFILE=coah ./install.sh` answers ahead of time. One profile per Mac. Plan from [`docs/research/dotfiles-profiles.md`](docs/research/dotfiles-profiles.md), option A, cut down: git identity, Stow packages and LaunchAgents are the same on every Mac, so none of them needed a per-profile mechanism.
+- **Layered Brewfiles.** `Brewfile` is every Mac's base; `install.sh` then installs `Brewfile.personal` (Obsidian, Zotero, Calibre, Adobe Digital Editions, Things 3) or `Brewfile.coah` (Bitwarden, ClickUp, ProPresenter, Audacity, Slack).
+- **`OBSIDIAN_VAULT`** on personal Macs, pointing at the iCloud vault "The Hivemind", set in `zsh/.config/zsh/profile-personal.zsh`. `.zshenv` loads the profile and its file, so non-interactive shells (AI tools) get it too.
+- **`doctor.sh`** reports a missing profile and checks `Brewfile` plus this Mac's layer. **`check.sh`** checks every profile has a Brewfile and every Brewfile parses.
+- **Profiles** in `CONTEXT.md`: *Profile*, *Base*, *Layer*.
+
+### Changed
+
+- **`set-defaults.sh`** reads the profile. Personal Macs keep Safari's password and card autofill on, for Apple's Passwords app; COAH Macs turn it off and add Bitwarden as a login item. Contacts and form autofill stay off everywhere.
+
+### Removed
+
+- **The daily-journal LaunchAgent** (6am date header in `~/Documents/journal.md`). `note`, the Raycast `journal` command and `scripts/journal.sh stamp` still work. On a Mac that had it: `launchctl bootout gui/$(id -u)/dotfiles.daily-journal` and delete the dangling link in `~/Library/LaunchAgents`.
+
 ## 2026-12-22 — pnpm by default
 
 ### Added

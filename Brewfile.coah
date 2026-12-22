@@ -1,0 +1,12 @@
+# City on a Hill profile: installed after Brewfile on COAH Macs.
+
+# Casks - Productivity
+cask "bitwarden"
+cask "clickup"
+cask "propresenter"
+
+# Casks - Media
+cask "audacity"
+
+# Casks - Communication
+cask "slack"

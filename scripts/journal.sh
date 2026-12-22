@@ -9,7 +9,7 @@
 # Every caller is a thin adapter over this module:
 #   - zsh note()                           → journal.sh note "$@"
 #   - raycast "Journal Entry" script       → journal.sh note "$1"
-#   - launchd dotfiles.daily-journal.plist → journal.sh stamp  (6am daily)
+#   - stamp has no caller since the 6am LaunchAgent was removed; run it by hand.
 
 set -u
 

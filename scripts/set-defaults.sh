@@ -9,6 +9,16 @@ COMPUTER_NAME="virus"
 source "$(dirname "${BASH_SOURCE[0]}")/progress.sh"
 PROGRESS_TOTAL=13
 
+# This Mac's profile (personal or coah), saved by install.sh. It decides who
+# fills in passwords: Apple's Passwords app on personal Macs, Bitwarden on COAH.
+if [[ -z ${DOTFILES_PROFILE:-} ]]; then
+  DOTFILES_PROFILE=$(sed -n 's/^DOTFILES_PROFILE=//p' "${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/profile.env" 2>/dev/null)
+fi
+case ${DOTFILES_PROFILE:-} in
+  personal|coah) ;;
+  *) echo "No profile saved for this Mac: run ./install.sh first." >&2; exit 1 ;;
+esac
+
 # Close any open System Settings panes, to prevent them from overriding
 # settings we’re about to change
 osascript -e 'tell application "System Settings" to quit'
@@ -293,10 +303,14 @@ defaults write com.apple.commerce AutoUpdateRestartRequired -bool true
 
 progress "Configuring Safari privacy"
 
-# Don't autofill credentials, credit cards, or contacts — Bitwarden handles that
+# Passwords and cards: Safari fills them from Apple's Passwords app on personal
+# Macs; on COAH Macs Bitwarden does, so Safari's own autofill is off.
+if [[ $DOTFILES_PROFILE == coah ]]; then safari_autofill=false; else safari_autofill=true; fi
+defaults write com.apple.Safari AutoFillPasswords -bool "$safari_autofill"
+defaults write com.apple.Safari AutoFillCreditCardData -bool "$safari_autofill"
+
+# Never autofill contacts or other form fields
 defaults write com.apple.Safari AutoFillFromAddressBook -bool false
-defaults write com.apple.Safari AutoFillPasswords -bool false
-defaults write com.apple.Safari AutoFillCreditCardData -bool false
 defaults write com.apple.Safari AutoFillMiscellaneousForms -bool false
 
 # Don't auto-open "safe" downloads (PDFs, images, archives) — defence-in-depth
@@ -338,7 +352,7 @@ EOF
   echo "  ✓ $name"
 }
 
-add_login_item "Bitwarden"  "/Applications/Bitwarden.app"
+[[ $DOTFILES_PROFILE == coah ]] && add_login_item "Bitwarden" "/Applications/Bitwarden.app"
 add_login_item "Stats"      "/Applications/Stats.app"
 add_login_item "Raycast"    "/Applications/Raycast.app"
 

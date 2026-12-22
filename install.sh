@@ -1,11 +1,11 @@
 #!/bin/zsh
 
-# Run from the repo root wherever this was called from: ./Brewfile, stow and
+# Run from the repo root wherever this was called from: the Brewfiles, stow and
 # claude/settings.base.json all resolve against the current directory.
 cd "${0:A:h}" || exit 1
 
 source scripts/progress.sh
-PROGRESS_TOTAL=10
+PROGRESS_TOTAL=11
 
 red='\033[0;31m'
 green='\033[0;32m'
@@ -29,10 +29,10 @@ brewfile_install() {
   local brewfile="$1"
   local check missing total start end rc
 
-  printf "  ${dim}Checking Brewfile…${reset}\n"
+  printf "  ${dim}Checking %s…${reset}\n" "${brewfile:t}"
   check=$(brew bundle check --file="$brewfile" --verbose 2>&1)
   if echo "$check" | grep -q "The Brewfile's dependencies are satisfied."; then
-    printf "  ${green}✓${reset} Brewfile already satisfied\n"
+    printf "  ${green}✓${reset} %s already satisfied\n" "${brewfile:t}"
     return 0
   fi
 
@@ -61,7 +61,7 @@ brewfile_install() {
 
   printf "  ${dim}────────────────────────────────────${reset}\n"
   if [ "$rc" -eq 0 ]; then
-    printf "  ${green}✓${reset} Brewfile satisfied in %s\n" "$(fmt_duration $((end - start)))"
+    printf "  ${green}✓${reset} %s satisfied in %s\n" "${brewfile:t}" "$(fmt_duration $((end - start)))"
   else
     printf "  ${red}✗${reset} brew bundle exited with code %d after %s\n" "$rc" "$(fmt_duration $((end - start)))"
     return "$rc"
@@ -78,20 +78,26 @@ echo "${red}#         AND EDIT TO SUIT YOUR NEEDS         #${reset}"
 echo "${red}###############################################${reset}"
 echo ""
 
+progress "Choosing this Mac's profile"
+source scripts/profile.sh
+
 progress "Installing Xcode command line tools"
 xcode-select --install 2>/dev/null || true
 
-progress "Installing Homebrew and Brewfile"
+progress "Installing Homebrew and Brewfiles"
 if ! command -v brew &>/dev/null; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 brew analytics off
-# Every later step needs tools from the Brewfile, so stop here if it fails.
-if ! brewfile_install ./Brewfile; then
-  printf "\n${red}Brewfile install failed — fix it and re-run. Stopping.${reset}\n"
-  exit 1
-fi
+# Base first, then the profile's layer. Every later step needs tools from
+# these, so stop here if either fails.
+for brewfile in ./Brewfile "./Brewfile.$DOTFILES_PROFILE"; do
+  if ! brewfile_install "$brewfile"; then
+    printf "\n${red}%s install failed — fix it and re-run. Stopping.${reset}\n" "${brewfile:t}"
+    exit 1
+  fi
+done
 
 progress "Linking dotfiles with Stow"
 mkdir -p "$HOME/.config/zsh"
@@ -122,8 +128,8 @@ if [ ! -e "$HOME/.claude/settings.json" ]; then
   echo "  Seeded ~/.claude/settings.json from claude/settings.base.json"
 fi
 
-progress "Loading personal LaunchAgents"
-# Bootstrap every personal agent we ship (xdg-env, daily-journal, …). Drop a
+progress "Loading LaunchAgents"
+# Bootstrap every agent we ship (xdg-env, brew-maintenance, …). Drop a
 # new dotfiles.*.plist into the macos package and it's picked up here — no edit
 # to this list. (N) is zsh's null-glob qualifier, so it's a no-op if none exist.
 # Boot out first so a re-run reloads any plist that has changed.
@@ -197,7 +203,7 @@ progress "Setting macOS defaults"
 # both before enabling. They prompt for sudo and require a logout to fully
 # apply some settings.
 echo "  Skipped — uncomment the lines below to enable"
-# ./scripts/set-defaults.sh
+# ./scripts/set-defaults.sh   # reads DOTFILES_PROFILE for Safari autofill and Bitwarden
 # ./scripts/set-hostname.sh
 
 printf "\n${green}All done! Restart your terminal for changes to take effect.${reset}\n"
