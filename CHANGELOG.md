@@ -4,6 +4,17 @@ Notable changes to this dotfiles repo, newest first. Format loosely based on
 [Keep a Changelog](https://keepachangelog.com); since there are no semver
 releases, entries are dated.
 
+## 2026-12-22 — Computer name
+
+### Added
+
+- **Computer name** in the first-run questions. `scripts/profile.sh` asks for it (Enter keeps the current name), saves it as `COMPUTER_NAME` in `~/.config/dotfiles/profile.env`, and sets both the computer name and the `.local` network name when they don't match. `doctor.sh` reports a missing or changed name.
+
+### Removed
+
+- **The fixed `COMPUTER_NAME="virus"`** in `set-defaults.sh`, which named every Mac "virus".
+- **`scripts/set-hostname.sh`.** It renamed the Mac to its network name, which would undo a name with spaces or punctuation. Re-running `install.sh` now fixes macOS's `-2` suffix instead.
+
 ## 2026-12-22 — Profiles: personal and City on a Hill
 
 ### Added

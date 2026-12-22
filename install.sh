@@ -78,7 +78,7 @@ echo "${red}#         AND EDIT TO SUIT YOUR NEEDS         #${reset}"
 echo "${red}###############################################${reset}"
 echo ""
 
-progress "Choosing this Mac's profile"
+progress "Choosing this Mac's profile and name"
 source scripts/profile.sh
 
 progress "Installing Xcode command line tools"
@@ -198,12 +198,9 @@ bat cache --build
 
 progress "Setting macOS defaults"
 # Opt-in. set-defaults.sh applies ~120 `defaults write` calls (Finder, keyboard,
-# trackpad, screenshots, Aussie locale, Safari privacy, etc.); set-hostname.sh
-# corrects macOS's hostname-suffix drift between Wi-Fi/wired networks. Read
-# both before enabling. They prompt for sudo and require a logout to fully
-# apply some settings.
+# trackpad, screenshots, Aussie locale, Safari privacy, etc.). Read it before
+# enabling. It prompts for sudo and needs a logout to fully apply some settings.
 echo "  Skipped — uncomment the lines below to enable"
 # ./scripts/set-defaults.sh   # reads DOTFILES_PROFILE for Safari autofill and Bitwarden
-# ./scripts/set-hostname.sh
 
 printf "\n${green}All done! Restart your terminal for changes to take effect.${reset}\n"

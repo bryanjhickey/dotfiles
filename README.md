@@ -12,7 +12,7 @@ cd ~/code/dotfiles
 ./install.sh
 ```
 
-On the first run `install.sh` asks which **profile** this Mac is: `personal` or `coah` (City on a Hill). The answer picks the Mac's extra apps and settings, and is saved in `~/.config/dotfiles/profile.env` so later runs don't ask. `DOTFILES_PROFILE=coah ./install.sh` skips the question. To change profile, edit that file and re-run.
+On the first run `install.sh` asks two things: which **profile** this Mac is, `personal` or `coah` (City on a Hill), and its **computer name** (Enter keeps the current one). The profile picks the Mac's extra apps and settings; the name is set for Finder, AirDrop and the local network (`<name>.local`). Both are saved in `~/.config/dotfiles/profile.env` so later runs don't ask. `DOTFILES_PROFILE=coah COMPUTER_NAME=pulpit ./install.sh` skips the questions. To change either, edit that file and re-run.
 
 `install.sh` is safe to re-run. Read it before you run it. There's a [step-by-step breakdown further down](#what-installsh-actually-does) if you'd rather know what you're agreeing to first.
 
@@ -95,7 +95,7 @@ dotfiles/
 ├── Brewfile.personal    # …plus these on personal Macs
 ├── Brewfile.coah        # …or these on City on a Hill Macs
 ├── install.sh           # One-shot bootstrap, safe to re-run
-├── scripts/             # profile.sh, set-defaults.sh, set-hostname.sh, time-machine-excludes.sh, journal.sh
+├── scripts/             # profile.sh, set-defaults.sh, time-machine-excludes.sh, journal.sh
 ├── zsh/        git/        iterm2/      espanso/
 ├── raycast/    macos/      ssh/         claude/
 ├── starship/
@@ -119,7 +119,7 @@ Eleven steps. Re-runnable.
 
 Run it from anywhere; it changes to the repo root first. It stops if a Brewfile install fails, because every later step needs those tools.
 
-1. **Profile** — [`scripts/profile.sh`](scripts/profile.sh) reads `~/.config/dotfiles/profile.env`, or asks `personal` or `coah` and saves the answer. `DOTFILES_PROFILE=…` on the command line answers it ahead of time.
+1. **Profile and name** — [`scripts/profile.sh`](scripts/profile.sh) reads `~/.config/dotfiles/profile.env`, or asks `personal` or `coah` and the computer name, and saves the answers. `DOTFILES_PROFILE=…` and `COMPUTER_NAME=…` on the command line answer ahead of time. If the Mac's name or `.local` name doesn't match, it sets both with `sudo scutil`. That also undoes the `-2` macOS adds after a network name clash.
 2. **Xcode CLT** — `xcode-select --install`. No-op if installed.
 3. **Homebrew + Brewfiles** — installs Homebrew if missing, then runs the wrapped `brewfile_install` on `Brewfile` and then `Brewfile.<profile>`: pre-flights `brew bundle check --verbose` to enumerate missing items as a clean checklist, runs the install with real-time per-package output, and prints a timed pass/fail summary at the end.
 4. **Stow** — `stow --target="$HOME" zsh git iterm2 macos espanso raycast ssh claude starship`. It creates `~/.config/iterm2` first so Stow links the colour presets one by one instead of linking the whole folder to the repo, which would put iTerm2's prefs and sockets in the working tree. Then it links iTerm2's `cc-status` and `it2` and seeds `~/.claude/settings.json` from `claude/settings.base.json` if it doesn't exist.
@@ -135,7 +135,7 @@ Run it from anywhere; it changes to the repo root first. It stops if a Brewfile 
 
 `./scripts/check.sh` runs static checks without changing anything: `zsh -n` on the zsh files, `shellcheck` on the bash scripts, that every profile has a Brewfile and every Brewfile parses, JSON and plist validation, and a `stow` dry run of every package on the `install.sh` stow line. GitHub Actions runs the same script on every push and pull request.
 
-`./scripts/doctor.sh` reports drift on this machine, also without changing anything: no saved profile, missing items from `Brewfile` or this Mac's profile layer, casks whose app has been deleted from `/Applications`, stow links that aren't in place, dangling links into the repo, Claude Code plugins from `claude/settings.base.json` that aren't installed, a missing or unlinked status line, a `~/.config/iterm2` that has become a link into the repo, `pnpm` resolving somewhere other than Homebrew, an `$EDITOR` that isn't on `PATH`, a stray `~/.gitconfig`, `~/.zsh_history` or `~/.zhistory`, and LaunchAgents that aren't loaded. Each problem comes with the command that fixes it.
+`./scripts/doctor.sh` reports drift on this machine, also without changing anything: no saved profile or computer name, a computer name that no longer matches the saved one, missing items from `Brewfile` or this Mac's profile layer, casks whose app has been deleted from `/Applications`, stow links that aren't in place, dangling links into the repo, Claude Code plugins from `claude/settings.base.json` that aren't installed, a missing or unlinked status line, a `~/.config/iterm2` that has become a link into the repo, `pnpm` resolving somewhere other than Homebrew, an `$EDITOR` that isn't on `PATH`, a stray `~/.gitconfig`, `~/.zsh_history` or `~/.zhistory`, and LaunchAgents that aren't loaded. Each problem comes with the command that fixes it.
 
 ## ✨ First-time setup on a fresh Mac
 

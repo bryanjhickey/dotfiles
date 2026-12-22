@@ -3,11 +3,9 @@
 # ~/.macos — https://mths.be/macos
 # Updated 2026-03-20 — removed deprecated/dead settings
 
-COMPUTER_NAME="virus"
-
 # shellcheck source=progress.sh
 source "$(dirname "${BASH_SOURCE[0]}")/progress.sh"
-PROGRESS_TOTAL=13
+PROGRESS_TOTAL=12
 
 # This Mac's profile (personal or coah), saved by install.sh. It decides who
 # fills in passwords: Apple's Passwords app on personal Macs, Bitwarden on COAH.
@@ -23,11 +21,10 @@ esac
 # settings we’re about to change
 osascript -e 'tell application "System Settings" to quit'
 
+# The computer name isn't set here: install.sh asks for it (scripts/profile.sh).
+
 # Ask for the administrator password upfront
 sudo -v
-
-progress "Setting computer name to ‘$COMPUTER_NAME’"
-sudo scutil --set ComputerName "$COMPUTER_NAME"
 
 progress "Configuring general UI preferences"
 

@@ -33,6 +33,10 @@ _Avoid_: daily note (unqualified — ambiguous with the Journal's daily Stamp).
 What this Mac is for: `personal` or `coah` (City on a Hill). Chosen once, on the first run of `install.sh`, and saved outside the repo in `~/.config/dotfiles/profile.env` as `DOTFILES_PROFILE`. One per Mac; there are no separate per-profile macOS logins.
 _Avoid_: machine type, role, environment.
 
+**Computer name**:
+The Mac's name in Finder, AirDrop and Sharing, saved next to the **Profile** as `COMPUTER_NAME`. The `.local` network name is derived from it (spaces become hyphens, other punctuation is dropped).
+_Avoid_: hostname (macOS keeps three separate names; this is `ComputerName`).
+
 **Base**:
 What every Mac gets whatever its **Profile**: `Brewfile`, every Stow package, the LaunchAgents.
 _Avoid_: core, common.
