@@ -12,7 +12,12 @@ detail() { sed 's/^/      /'; }
 echo "Profile"
 # Saved by install.sh (scripts/profile.sh); picks the Brewfile layer.
 profile_file=${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/profile.env
-profile=$(sed -n 's/^DOTFILES_PROFILE=//p' "$profile_file" 2>/dev/null)
+profile='' COMPUTER_NAME=''
+if [[ -r $profile_file ]]; then
+  # shellcheck source=/dev/null
+  source "$profile_file"
+  profile=${DOTFILES_PROFILE:-}
+fi
 brewfiles=(Brewfile)
 if [[ -z $profile ]]; then
   bad "no profile saved in ${profile_file/#$HOME/\~} (re-run ./install.sh)"
@@ -21,6 +26,15 @@ elif [[ ! -f Brewfile.$profile ]]; then
 else
   ok "$profile"
   brewfiles+=("Brewfile.$profile")
+fi
+# macOS can rename a Mac (a -2 suffix after a network clash, or by hand in
+# System Settings), so compare against the saved name.
+if [[ -z $COMPUTER_NAME ]]; then
+  bad "no computer name saved (re-run ./install.sh)"
+elif [[ $(scutil --get ComputerName) != "$COMPUTER_NAME" ]]; then
+  bad "computer name is '$(scutil --get ComputerName)', saved as '$COMPUTER_NAME' (re-run ./install.sh)"
+else
+  ok "named $COMPUTER_NAME"
 fi
 
 echo "Homebrew"
