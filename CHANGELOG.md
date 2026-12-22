@@ -8,6 +8,8 @@ releases, entries are dated.
 
 ### Added
 
+- **Slack, ClickUp and ProPresenter casks**, previously installed by hand on one Mac.
+- **SSH rule** in `~/.claude/rules/global.md`: Claude keeps git on SSH and doesn't switch to HTTPS through `gh` when SSH fails.
 - **`doctor.sh` checks**: casks whose app is missing from `/Applications` (`brew bundle check` passes for these), `pnpm` not being Homebrew's, an `$EDITOR` command that isn't on `PATH`, and stray `~/.gitconfig`, `~/.zsh_history` or `~/.zhistory` files.
 - **pnpm rule** in `~/.claude/rules/global.md`: Claude uses pnpm for JavaScript and TypeScript work unless a project already uses another package manager.
 
